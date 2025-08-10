@@ -5,45 +5,27 @@
       <a-card size="small" title="文档信息" :bordered="false">
         <a-descriptions size="small" :column="1">
           <a-descriptions-item label="标题">
-            <a-typography-text 
-              :content="documentInfo.title || '未知标题'"
-              :ellipsis="{ tooltip: true }"
-            />
+            {{ documentInfo.title || '未知标题' }}
           </a-descriptions-item>
           
           <a-descriptions-item label="作者">
-            <a-typography-text 
-              :content="documentInfo.author || '未知作者'"
-              :ellipsis="{ tooltip: true }"
-            />
+            {{ documentInfo.Creator || '未知作者' }}
           </a-descriptions-item>
           
           <a-descriptions-item label="主题">
-            <a-typography-text 
-              :content="documentInfo.subject || '无'"
-              :ellipsis="{ tooltip: true }"
-            />
+            {{ documentInfo.subject || '无' }}
           </a-descriptions-item>
           
           <a-descriptions-item label="关键词">
-            <a-typography-text 
-              :content="documentInfo.keywords || '无'"
-              :ellipsis="{ tooltip: true }"
-            />
+            {{ documentInfo.keywords || '无' }}
           </a-descriptions-item>
           
           <a-descriptions-item label="创建应用">
-            <a-typography-text 
-              :content="documentInfo.creator || '未知'"
-              :ellipsis="{ tooltip: true }"
-            />
+            {{ documentInfo.creator || '未知' }}
           </a-descriptions-item>
           
           <a-descriptions-item label="PDF生成器">
-            <a-typography-text 
-              :content="documentInfo.producer || '未知'"
-              :ellipsis="{ tooltip: true }"
-            />
+            {{ documentInfo.producer || '未知' }}
           </a-descriptions-item>
           
           <a-descriptions-item label="创建日期">

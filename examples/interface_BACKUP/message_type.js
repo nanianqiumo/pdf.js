@@ -30,6 +30,7 @@ const MessageType = {
 
   // 文档信息和导航
   GET_DOCUMENT_INFO: "pdfjs.getDocumentInfo",
+  GET_METADATA: "pdfjs.getMetadata",
   GET_DOCUMENT_OUTLINE: "pdfjs.getDocumentOutline",
   GET_CURRENT_PAGE: "pdfjs.getCurrentPage",
   GET_PAGE_COUNT: "pdfjs.getPageCount",

@@ -40,8 +40,8 @@ export const PDF_EVENTS = {
   ZOOM_CHANGED: "zoom-changed",
 
   // 高亮相关
-  HIGHLIGHT_CREATED: "highlight-created",
-  HIGHLIGHT_REMOVED: "highlight-removed",
+  HIGHLIGHT_CREATED: "pdfjs.highlightCreated",
+  HIGHLIGHT_REMOVED: "pdfjs.highlightRemoved",
   HIGHLIGHT_UPDATED: "highlight-updated",
   HIGHLIGHTS_CHANGED: "highlights-changed",
 

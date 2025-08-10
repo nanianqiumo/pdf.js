@@ -484,6 +484,37 @@ const emitEvent = (eventType, data) => {
   }
 }
 
+function formatPdfDate(pdfDate) {
+  if (!pdfDate || typeof pdfDate !== 'string') {
+    return '';
+  }
+
+  try {
+    let dateStr = pdfDate.replace(/^D:/, '');
+    
+    if (dateStr.length < 8) {
+      return '';
+    }
+    
+    const year = dateStr.substring(0, 4);
+    const month = dateStr.substring(4, 6);
+    const day = dateStr.substring(6, 8);
+    
+    // 验证日期有效性
+    const date = new Date(year, month - 1, day);
+    if (date.getFullYear() != year || 
+        date.getMonth() != month - 1 || 
+        date.getDate() != day) {
+      return '';
+    }
+    
+    return `${year}-${month}-${day}`;
+  } catch (error) {
+    console.error('Error formatting PDF date:', error);
+    return '';
+  }
+}
+
 // PDF查看器方法
 async function loadPdf(url = props.url) {
   if (!url) {
@@ -497,7 +528,7 @@ async function loadPdf(url = props.url) {
     emit('loading-state-changed', { loading: true, message: loadingMessage.value })
     
     // 动态导入PDF.js模块
-    const { EnhancedPDFViewer, MessageType } = await import('pdfjs-editor/interface')
+    const { EnhancedPDFViewer, MessageType } = await import('../../../public/web/interface/index.js')
     
     loadingMessage.value = '正在创建查看器实例...'
     // 创建查看器实例
@@ -508,7 +539,16 @@ async function loadPdf(url = props.url) {
     
     loadingMessage.value = '正在加载PDF文档...'
     await pdfViewer.value.loadPDF(url)
+
+    console.log('pdfViewer', pdfViewer.value)
     
+    totalPages.value = await pdfViewer.value.getPageCount()
+    documentInfo.value = await pdfViewer.value.getDocumentInfo()
+    documentInfo.value.creationDate = formatPdfDate(documentInfo.value.creationDate)
+    console.log('Document Info:', documentInfo.value)
+    Object.assign(documentInfo.value, metadata.info)
+
+
     loading.value = false
     emit('ready', pdfViewer.value)
     
@@ -534,6 +574,7 @@ function registerPdfEvents() {
     },
     [PDF_EVENTS.HIGHLIGHT_CREATED]: (highlight) => {
       emitEvent('highlight-created', highlight)
+      // emitEvent(`${PDF_EVENTS.HIGHLIGHT_CREATED}`, highlight)
       Notification.success({
         message: '创建高亮',
         description: `已创建高亮: ${highlight.text.substring(0, 50)}...`,
@@ -542,6 +583,7 @@ function registerPdfEvents() {
     },
     [PDF_EVENTS.HIGHLIGHT_REMOVED]: (highlight) => {
       emitEvent('highlight-removed', highlight)
+      // emitEvent(`${PDF_EVENTS.HIGHLIGHT_REMOVED}`, highlight)
       Message.info('已删除高亮')
     }
   }
@@ -557,6 +599,7 @@ function registerPdfEvents() {
 function goToPage(page) {
   if (pdfViewer.value && page >= 1 && page <= totalPages.value) {
     pdfViewer.value.goToPage(page)
+    currentPage.value = page
   }
 }
 
@@ -788,7 +831,7 @@ defineExpose({
 .pdf-viewer-spinner {
   height: 100%;
   display: flex;
-  align-items: center;
+  /* align-items: center; */
   justify-content: center;
 }
 

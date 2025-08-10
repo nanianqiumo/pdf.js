@@ -146,6 +146,7 @@ class EnhancedPDFViewer extends EventEmitter {
 
       // 高级选项
       viewerPath: "../../web/viewer.html",
+
       enableXfa: true,
       disableRange: true,
       postMessageTransfers: true,

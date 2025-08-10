@@ -633,22 +633,27 @@ class PDFMessageHandler {
    * Get document metadata and info
    * @returns {Object} Document information
    */
-  _getDocumentInfo() {
+  async _getDocumentInfo() {
     const doc = this.pdfApplication.pdfDocument;
-    if (!doc) {
+    const metadata = await this.pdfApplication.pdfDocument.getMetadata();
+    if (!doc || !metadata) {
       throw new Error("No document loaded");
     }
 
+    console.log("doc", doc);
+    console.log("metadata", metadata);
+
     return {
       title: this.pdfApplication._title || "",
-      author: doc.info?.Author || "",
-      subject: doc.info?.Subject || "",
-      keywords: doc.info?.Keywords || "",
-      creator: doc.info?.Creator || "",
-      producer: doc.info?.Producer || "",
-      creationDate: doc.info?.CreationDate || "",
+      author: metadata.info?.Author || "",
+      subject: metadata.info?.Subject || "",
+      keywords: metadata.info?.Keywords || "",
+      creator: metadata.info?.Creator || "",
+      producer: metadata.info?.Producer || "",
+      creationDate: metadata.info?.CreationDate || "",
       modificationDate: doc.info?.ModDate || "",
       pageCount: doc.numPages || 0,
+      version: doc?.info?.PDFFormatVersion,
     };
   }
 

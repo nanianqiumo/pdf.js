@@ -26,32 +26,32 @@
             size="small"
             allowClear
           >
-            <a-select-option value="">全部类型</a-select-option>
-            <a-select-option value="manual">手动高亮</a-select-option>
-            <a-select-option value="search">搜索高亮</a-select-option>
-            <a-select-option value="annotation">注释高亮</a-select-option>
+            <a-option value="">全部类型</a-option>
+            <a-option value="manual">手动高亮</a-option>
+            <a-option value="search">搜索高亮</a-option>
+            <a-option value="annotation">注释高亮</a-option>
           </a-select>
 
           <a-select
             v-model:model-value="filterColor"
             placeholder="筛选颜色"
-            style="width: 100px"
+            style="width: 120px"
             size="small"
             allowClear
           >
-            <a-select-option value="">全部颜色</a-select-option>
-            <a-select-option value="#ffeb3b">
+            <a-option value="">全部颜色</a-option>
+            <a-option value="#ffeb3b">
               <a-tag color="#ffeb3b">黄色</a-tag>
-            </a-select-option>
-            <a-select-option value="#4caf50">
+            </a-option>
+            <a-option value="#4caf50">
               <a-tag color="#4caf50">绿色</a-tag>
-            </a-select-option>
-            <a-select-option value="#2196f3">
+            </a-option>
+            <a-option value="#2196f3">
               <a-tag color="#2196f3">蓝色</a-tag>
-            </a-select-option>
-            <a-select-option value="#f44336">
+            </a-option>
+            <a-option value="#f44336">
               <a-tag color="#f44336">红色</a-tag>
-            </a-select-option>
+            </a-option>
           </a-select>
 
           <a-input-search
@@ -99,11 +99,11 @@
       >
         <div v-if="filteredHighlights.length > 0" class="highlights-list">
           <a-list
-            :dataSource="paginatedHighlights"
+            :data="paginatedHighlights"
             size="small"
             :pagination="paginationConfig"
           >
-            <template #renderItem="{ item, index }">
+            <template #item="{ item, index }">
               <a-list-item class="highlight-item">
                 <a-list-item-meta>
                   <template #title>
@@ -157,8 +157,8 @@
                       更多
                       <IconDown />
                     </a-button>
-                    <template #overlay>
-                      <a-menu @click="(e) => handleMenuAction(e.key, item)">
+                    <template #content>
+                      <a-menu @menu-item-click="(key) => handleMenuAction(key, item)">
                         <a-menu-item key="goto">
                           <IconEye />
                           定位到高亮
@@ -439,6 +439,7 @@ function goToHighlight(highlight) {
 }
 
 function handleMenuAction(action, highlight) {
+  console.log('handleMenuAction:', action, highlight)
   switch (action) {
     case 'goto':
       goToHighlight(highlight)

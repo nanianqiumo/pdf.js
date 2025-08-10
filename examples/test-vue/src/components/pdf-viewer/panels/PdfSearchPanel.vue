@@ -13,7 +13,7 @@
             :loading="searching"
             :disabled="!pdfViewer"
           >
-            <template #addonAfter>
+            <template #append>
               <a-button-group>
                 <a-button 
                   :disabled="!hasResults || currentResultIndex <= 0"
@@ -173,7 +173,7 @@
           <a-space>
             高级搜索
             <a-switch 
-              v-model:checked="showAdvancedSearch" 
+              v-model="showAdvancedSearch" 
               size="small"
             />
           </a-space>
